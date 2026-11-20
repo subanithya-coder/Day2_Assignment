@@ -59,7 +59,9 @@ def get_stu_details(sub_list):
         for key, value in stu_dict.items():
            file.write (f"{key}:{value}\n")
 
-    file.close()
+      #Adding a blank line to separate each student's data
+        file.write("\n")
+        
 
  #This displays the data in a Table form
 def display_table():
