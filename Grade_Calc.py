@@ -2,6 +2,14 @@
 def get_sub_name():    
     try:	
        sub_num = int(input ("Enter the number of subjects against which the student has to be ranked: "))
+       try:
+          if sub_num <= 0:
+             print("Number of subjects must be a positive integer.")
+             return []
+       except ValueError:
+          print("Invalid input. Please enter a valid integer.")
+          return []
+       
        sub_list = [" "] * sub_num
 
        for i in range(sub_num):			
@@ -40,6 +48,11 @@ def get_stu_details(sub_list):
 
   with open ("Student.txt","w") as file:
     stu_dict = {}
+
+    if not sub_list:
+        print("No subjects provided. Cannot proceed with student details.")
+        return
+    
     num_of_stu = int(input("Enter the class strength: "))
     
     if num_of_stu <= 0:
@@ -50,7 +63,7 @@ def get_stu_details(sub_list):
         stu_name = input("Enter name of the student: ")
         stu_dict["Name"] = stu_name
 
-        if stu_name == "":
+        if stu_name == " ":
             print("Student name cannot be empty. Please enter a valid name.")
             stu_name = input("Enter name of the student: ")
             stu_dict["Name"] = stu_name
