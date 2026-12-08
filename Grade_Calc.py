@@ -1,11 +1,15 @@
 #This function gets the SUBJECT Names
 def get_sub_name():    
     try:	
-       sub_num = int(input ("Enter the number of subjects against which the student has to be ranked:"))
+       sub_num = int(input ("Enter the number of subjects against which the student has to be ranked: "))
        sub_list = [" "] * sub_num
 
        for i in range(sub_num):			
            sub_list[i] = str(input(f"Enter the subject {i+1} name: "))
+
+           if sub_list[i] == "":
+              print ("Subject name cannot be empty. Please enter a valid subject name.")
+              sub_list[i] = str(input(f"Enter the subject {i+1} name: "))
 
        return (sub_list)
 
@@ -37,18 +41,36 @@ def get_stu_details(sub_list):
   with open ("Student.txt","w") as file:
     stu_dict = {}
     num_of_stu = int(input("Enter the class strength: "))
- 
-
+    
+    if num_of_stu <= 0:
+        print("Class strength must be a positive integer.")
+        return
+    
     for i in range(num_of_stu):
         stu_name = input("Enter name of the student: ")
         stu_dict["Name"] = stu_name
+
+        if stu_name == "":
+            print("Student name cannot be empty. Please enter a valid name.")
+            stu_name = input("Enter name of the student: ")
+            stu_dict["Name"] = stu_name
 
         stu_tot_marks = 0
         stu_avg_marks = 0
         sub_marks = 0
 
         for subject in sub_list:
-            sub_marks = int(input(f"Enter marks for subject {subject} "))
+            try:
+                sub_marks = int(input(f"Enter marks for subject {subject} "))
+                
+                if sub_marks < 0 or sub_marks > 100:
+                    print("Marks must be between 0 and 100. Please enter a valid mark.")
+                    sub_marks = int(input(f"Enter marks for subject {subject} "))
+
+            except ValueError:
+                print("Invalid input. Please enter a valid integer.")
+                sub_marks = int(input(f"Enter marks for subject {subject} "))
+            
             stu_dict[subject] = sub_marks
             stu_tot_marks +=  sub_marks
 

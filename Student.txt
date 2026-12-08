@@ -1,45 +1,27 @@
-Name:Suba
+Name:Sanjay
 Maths:100
-Science:95
-Social Studies:85
-Tamil:56
-English:74
-Average:82
-Grade:B
+Physics:99
+Chemistry:89
+Tamil:89
+Biology:97
+Average:94
+Grade:A
 
-Name:Nithya
-Maths:50
-Science:30
-Social Studies:40
-Tamil:60
-English:70
-Average:50
-Grade:E
+Name:Vaishnavi
+Maths:100
+Physics:100
+Chemistry:100
+Tamil:98
+Biology:100
+Average:99
+Grade:A
 
-Name:Ranjan
-Maths:56
-Science:78
-Social Studies:23
-Tamil:34
-English:65
-Average:51
-Grade:E
-
-Name:Arun
-Maths:76
-Science:54
-Social Studies:43
-Tamil:32
-English:21
+Name:Suba
+Maths:34
+Physics:56
+Chemistry:78
+Tamil:23
+Biology:34
 Average:45
 Grade:E
-
-Name:Kumar
-Maths:98
-Science:87
-Social Studies:76
-Tamil:65
-English:54
-Average:76
-Grade:C
 
